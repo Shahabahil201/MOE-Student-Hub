@@ -1,0 +1,47 @@
+{
+  "name": "moe-student-hub",
+  "version": "1.0.0",
+  "description": "MOE Student Hub desktop application",
+  "main": "main.js",
+  "author": "MOE Student Hub",
+  "license": "UNLICENSED",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis msix"
+  },
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "ae.moe.studenthub",
+    "productName": "MOE Student Hub",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "index.html",
+      "styles.css",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        "nsis",
+        "msix"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true
+    },
+    "msix": {
+      "identityName": "MOEStudentHub",
+      "publisher": "CN=MOEStudentHub",
+      "publisherDisplayName": "MOE Student Hub",
+      "applicationId": "MOEStudentHub",
+      "displayName": "MOE Student Hub"
+    }
+  }
+}
