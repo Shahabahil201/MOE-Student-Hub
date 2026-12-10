@@ -7,7 +7,7 @@
   "license": "UNLICENSED",
   "scripts": {
     "start": "electron .",
-    "dist": "electron-builder --win nsis msix"
+    "dist": "electron-builder --win nsis"
   },
   "devDependencies": {
     "electron": "^33.0.0",
@@ -27,21 +27,13 @@
     ],
     "win": {
       "target": [
-        "nsis",
-        "msix"
+        "nsis"
       ]
     },
     "nsis": {
       "oneClick": false,
       "allowToChangeInstallationDirectory": true,
       "createDesktopShortcut": true
-    },
-    "msix": {
-      "identityName": "MOEStudentHub",
-      "publisher": "CN=MOEStudentHub",
-      "publisherDisplayName": "MOE Student Hub",
-      "applicationId": "MOEStudentHub",
-      "displayName": "MOE Student Hub"
     }
   }
 }
