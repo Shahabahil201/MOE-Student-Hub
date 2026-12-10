@@ -1,13 +1,65 @@
 <!doctype html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' data:"><title>MOE Student Hub</title><link rel="stylesheet" href="styles.css"></head>
-<body><aside class="sidebar"><div class="brand"><div class="brand-mark">MOE</div><div><b>Student Hub</b><small>Ministry of Education</small></div></div><div class="nav-label">WORKSPACE</div><button class="nav active" data-page="home">⌂　 Dashboard</button><button class="nav" data-page="lessons">▤　 Lessons & Homework</button><button class="nav" data-page="results">▥　 Results & Quizzes</button><button class="nav" data-page="cafeteria">☷　 Cafeteria</button><button class="nav" data-page="certificates">☆　 Certificates</button><button class="nav" data-page="support">◉　 Student Support</button><div class="sidebar-foot">Windows desktop preview<br><span>Demo mode · No student data connected</span></div></aside>
-<main><header><div><span class="eyebrow">MINISTRY OF EDUCATION</span><h1 id="page-title">Dashboard</h1></div><div class="profile"><div class="avatar">S</div><div><b>Student</b><small>MOE Student Hub</small></div></div></header>
-<section id="content"><div class="welcome"><div><span class="pill">STUDENT PORTAL</span><h2>Welcome to your Student Hub</h2><p>Your school day, learning and support in one place.</p></div><div class="welcome-icon">✦</div></div>
-<div class="notice"><b>Demo application</b><span>This preview does not connect to Ministry systems. Sign-in, marks, messages and student records are not active.</span></div>
-<div class="section-head"><h2>Quick access</h2><span>Your learning workspace</span></div><div class="cards">
-<article class="tile"><div class="tile-icon blue">▤</div><h3>Lessons & Homework</h3><p>View learning materials and assignments.</p><button data-page="lessons">Open section →</button></article>
-<article class="tile"><div class="tile-icon purple">▥</div><h3>Results & Quizzes</h3><p>Access assessment information when connected.</p><button data-page="results">Open section →</button></article>
-<article class="tile"><div class="tile-icon orange">☷</div><h3>Cafeteria</h3><p>Explore school meal ordering features.</p><button data-page="cafeteria">Open section →</button></article>
-<article class="tile"><div class="tile-icon green">☆</div><h3>Certificates</h3><p>Keep school achievements together.</p><button data-page="certificates">Open section →</button></article>
-<article class="tile"><div class="tile-icon teal">◉</div><h3>Student Support</h3><p>Find help and school support contacts.</p><button data-page="support">Open section →</button></article></div></section>
-<footer>MOE Student Hub · Desktop preview · Official integration requires Ministry authorization.</footer></main><script src="renderer.js"></script></body></html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' data:">
+  <title>MOE Student Hub</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-logo" aria-label="MOE">MOE</div>
+        <div>
+          <strong>Student Hub</strong>
+          <small>Ministry of Education</small>
+        </div>
+      </div>
+
+      <div class="workspace-label" id="workspace-label">STUDENT WEB</div>
+      <nav class="main-nav" id="main-nav" aria-label="Application sections"></nav>
+
+      <div class="sidebar-profile">
+        <div class="avatar" id="sidebar-avatar">DS</div>
+        <div>
+          <strong id="sidebar-name">Demo Student</strong>
+          <span id="sidebar-role">Student</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <span class="page-kicker">MINISTRY OF EDUCATION · UAE</span>
+          <h1 id="page-title">Dashboard</h1>
+        </div>
+        <div class="topbar-actions">
+          <label class="role-switcher">
+            <span>Preview role</span>
+            <select id="role-switcher" aria-label="Switch demo role"></select>
+          </label>
+          <button class="language-button" id="language-toggle" type="button" aria-label="Switch to Arabic">
+            <span>ع</span> العربية
+          </button>
+          <button class="icon-button" type="button" id="notification-button" aria-label="Notifications">♟<span class="alert-dot"></span></button>
+          <button class="profile-button" type="button" data-page="profile">
+            <span class="avatar small">DS</span>
+            <span class="profile-copy"><strong id="topbar-name">Demo Student</strong><small id="topbar-role">Student · Demo account</small></span>
+          </button>
+        </div>
+      </header>
+
+      <div class="demo-banner" role="note">
+        <strong>Demonstration only</strong>
+        <span>Sample content only. Role switching is not sign-in; no Ministry systems, student records, payments, or messages are connected or saved.</span>
+      </div>
+      <section id="content" class="page-content" tabindex="-1"></section>
+    </main>
+  </div>
+  <div id="toast-region" class="toast-region" aria-live="polite"></div>
+  <script src="renderer.js"></script>
+</body>
+</html>
